@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glasto ✈️">
+<title>Vuelos Glasto 2027</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#0e0f0d;--card:#191b18;--line:#2a2d28;--ink:#f2f0ea;--muted:#9a9a90;--green:#7bd389;--red:#ff7a6b;--gold:#e8c468}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  .kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:26px;margin:4px 0 18px;letter-spacing:-.01em}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .big{font-size:48px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;margin-top:14px}
+  .ok{background:rgba(123,211,137,.15);color:var(--green)} .no{background:rgba(232,196,104,.14);color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .mini b{font-size:22px;display:block}
+  .mini span{font-size:12px;color:var(--muted)}
+  h2{font-size:15px;color:var(--muted);font-weight:600;margin:26px 0 10px}
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:block;color:inherit;text-decoration:none}
+  .opt .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .opt .p{font-size:22px;font-weight:700}
+  .opt .n{font-size:14px}
+  .opt .d{font-size:13px;color:var(--muted);margin-top:3px}
+  .up{color:var(--red)} .down{color:var(--green)}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;height:260px}
+  .foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="kick">Glastonbury 2027 · Sam y Yara</div>
+  <h1>Rastreador de vuelos</h1>
+  <div id="app"><div class="sub">Cargando…</div></div>
+  <div class="foot">Precios por persona en MXN, viaje redondo, según Google Flights. Antes de pagar confirma que la tarifa incluya maleta documentada.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const mxn=n=>n==null?"—":"$"+Math.round(n).toLocaleString("es-MX");
+const fecha=s=>new Date(s).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+fetch("historial.json?"+Date.now()).then(r=>r.json()).then(h=>{
+  const C=h.corridas; if(!C.length){$("#app").innerHTML='<div class="sub">Aún no hay datos. La primera revisión llega pronto.</div>';return;}
+  const obj=h.config.precio_objetivo, lim=new Date(h.config.fecha_limite_compra+"T23:59:00-06:00");
+  const ult=C[C.length-1], prev=C.length>1?C[C.length-2]:null;
+  const val=ult.resultados.filter(r=>r.precio!=null).sort((a,b)=>a.precio-b.precio);
+  const best=val[0];
+  const minHist=Math.min(...C.flatMap(c=>c.resultados.map(r=>r.precio).filter(Boolean)));
+  const dias=Math.max(0,Math.floor((lim-new Date())/864e5));
+  const ok=best&&best.precio<=obj;
+  let html=`<div class="hero"><div class="sub">Mejor precio hoy</div>
+    <div class="big">${mxn(best?.precio)}</div>
+    <div class="sub">${best?best.nombre+" · "+best.aerolineas:"Sin resultados"}</div>
+    <span class="pill ${ok?"ok":"no"}">${ok?"🟢 Abajo del objetivo: ¡comprar!":"Objetivo "+mxn(obj)+" · faltan "+mxn(best.precio-obj).replace("$","$")}</span></div>
+    <div class="row"><div class="mini"><b>${dias}</b><span>días para la fecha límite (25 ene)</span></div>
+    <div class="mini"><b>${mxn(minHist)}</b><span>precio más bajo visto</span></div></div>
+    <h2>Opciones de hoy · ${fecha(ult.fecha)}</h2>`;
+  for(const r of val){
+    const a=prev?.resultados.find(p=>p.id===r.id); const d=a?.precio?r.precio-a.precio:0;
+    const delta=d?`<span class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${mxn(Math.abs(d))}</span>`:"";
+    html+=`<a class="opt" href="${r.link||"#"}" target="_blank"><div class="t"><span class="n">${r.nombre}</span><span class="p">${mxn(r.precio)}</span></div>
+      <div class="d">${r.aerolineas} · ${r.escalas} escala(s) · llega a ${r.llega_a||"?"} ${delta}</div></a>`;
+  }
+  html+=`<h2>Cómo se ha movido</h2><div class="chart"><canvas id="g"></canvas></div>`;
+  $("#app").innerHTML=html;
+  const ids=[...new Set(C.flatMap(c=>c.resultados.map(r=>r.id)))];
+  const nom=Object.fromEntries(C.flatMap(c=>c.resultados.map(r=>[r.id,r.nombre.replace(" redondo","").replace("Multidestino ","")])));
+  const cols=["#7bd389","#e8c468","#8ab4f8","#ff7a6b","#c58af9","#5fd0c8"];
+  new Chart($("#g"),{type:"line",data:{labels:C.map(c=>new Date(c.fecha).toLocaleDateString("es-MX",{day:"numeric",month:"short"})),
+    datasets:[...ids.map((id,i)=>({label:nom[id],data:C.map(c=>c.resultados.find(r=>r.id===id)?.precio??null),borderColor:cols[i%6],backgroundColor:cols[i%6],tension:.3,pointRadius:2,spanGaps:true})),
+      {label:"Objetivo",data:C.map(()=>obj),borderColor:"#666",borderDash:[5,5],pointRadius:0}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{labels:{color:"#bbb",boxWidth:10,font:{size:11}}}},
+      scales:{x:{ticks:{color:"#888"},grid:{color:"#222"}},y:{ticks:{color:"#888",callback:v=>"$"+(v/1000)+"k"},grid:{color:"#222"}}}}});
+}).catch(()=>{$("#app").innerHTML='<div class="sub">No se pudo cargar el historial.</div>'});
+</script>
+</body>
+</html>

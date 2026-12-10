@@ -1,0 +1,20 @@
+{
+  "_nota": "Edita este archivo para cambiar fechas, precio objetivo o rutas. Precios en MXN por persona.",
+  "precio_objetivo": 18500,
+  "fecha_limite_compra": "2027-01-25",
+  "alerta_subida_pct": 8,
+  "moneda": "MXN",
+  "busquedas": [
+    {"id": "lon-16", "nombre": "Londres redondo · ida 16 jun", "tipo": "redondo", "origen": "MEX", "destino": "LHR,LGW,STN,LTN,LCY", "ida": "2027-06-16", "regreso": "2027-06-30"},
+    {"id": "lon-17", "nombre": "Londres redondo · ida 17 jun", "tipo": "redondo", "origen": "MEX", "destino": "LHR,LGW,STN,LTN,LCY", "ida": "2027-06-17", "regreso": "2027-06-30"},
+    {"id": "lon-18", "nombre": "Londres redondo · ida 18 jun", "tipo": "redondo", "origen": "MEX", "destino": "LHR,LGW,STN,LTN,LCY", "ida": "2027-06-18", "regreso": "2027-06-30"},
+    {"id": "man-16", "nombre": "Multidestino Manchester → Londres · ida 16 jun", "tipo": "multidestino", "tramos": [
+      {"origen": "MEX", "destino": "MAN", "fecha": "2027-06-16"},
+      {"origen": "LHR,LGW,STN,LTN,LCY", "destino": "MEX", "fecha": "2027-06-30"}
+    ]},
+    {"id": "man-17", "nombre": "Multidestino Manchester → Londres · ida 17 jun", "tipo": "multidestino", "tramos": [
+      {"origen": "MEX", "destino": "MAN", "fecha": "2027-06-17"},
+      {"origen": "LHR,LGW,STN,LTN,LCY", "destino": "MEX", "fecha": "2027-06-30"}
+    ]}
+  ]
+}
