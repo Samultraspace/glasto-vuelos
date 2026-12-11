@@ -2,7 +2,7 @@ name: Rastreador de vuelos
 
 on:
   schedule:
-    - cron: "17 14 * * *"   # todos los días ~8:17 am hora CDMX
+    - cron: "23 12 * * *"   # todos los días ~6:23 am hora CDMX (GitHub puede retrasarlo hasta ~1 h)
   workflow_dispatch: {}      # botón "Run workflow" para correrlo a mano
 
 permissions:
