@@ -129,6 +129,71 @@
      "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTUVYcgcIARIDTUFOGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQM&tfu=EgIIAQ"
     }
    ]
+  },
+  {
+   "fecha": "2026-12-12T07:42-06:00",
+   "resultados": [
+    {
+     "id": "lon-16",
+     "nombre": "Londres redondo · ida 16 jun",
+     "precio": 22977,
+     "aerolineas": "Air Canada",
+     "escalas": 1,
+     "duracion_min": 1035,
+     "llega_a": "LHR",
+     "nivel": null,
+     "rango_tipico": null,
+     "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhpCEgoyMDI3LTA2LTE2agcIARIDTUVYcgcIARIDTEhScgcIARIDTEdXcgcIARIDU1ROcgcIARIDTFROcgcIARIDTENZGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQE&tfu=EgIIAQ"
+    },
+    {
+     "id": "lon-17",
+     "nombre": "Londres redondo · ida 17 jun",
+     "precio": 23071,
+     "aerolineas": "Air Canada",
+     "escalas": 1,
+     "duracion_min": 820,
+     "llega_a": "LHR",
+     "nivel": null,
+     "rango_tipico": null,
+     "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhpCEgoyMDI3LTA2LTE3agcIARIDTUVYcgcIARIDTEhScgcIARIDTEdXcgcIARIDU1ROcgcIARIDTFROcgcIARIDTENZGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQE&tfu=EgIIAQ"
+    },
+    {
+     "id": "lon-18",
+     "nombre": "Londres redondo · ida 18 jun",
+     "precio": 22977,
+     "aerolineas": "Air Canada",
+     "escalas": 1,
+     "duracion_min": 1035,
+     "llega_a": "LHR",
+     "nivel": null,
+     "rango_tipico": null,
+     "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhpCEgoyMDI3LTA2LTE4agcIARIDTUVYcgcIARIDTEhScgcIARIDTEdXcgcIARIDU1ROcgcIARIDTFROcgcIARIDTENZGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQE&tfu=EgIIAQ"
+    },
+    {
+     "id": "man-16",
+     "nombre": "Multidestino Manchester → Londres · ida 16 jun",
+     "precio": 23414,
+     "aerolineas": "Lufthansa, Lufthansa City Airlines",
+     "escalas": 1,
+     "duracion_min": 1055,
+     "llega_a": "MAN",
+     "nivel": null,
+     "rango_tipico": null,
+     "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDTUVYcgcIARIDTUFOGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    {
+     "id": "man-17",
+     "nombre": "Multidestino Manchester → Londres · ida 17 jun",
+     "precio": 23907,
+     "aerolineas": "Air Canada",
+     "escalas": 1,
+     "duracion_min": 1415,
+     "llega_a": "MAN",
+     "nivel": null,
+     "rango_tipico": null,
+     "link": "https://www.google.com/travel/flights?hl=es&gl=mx&curr=MXN&tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTUVYcgcIARIDTUFOGkISCjIwMjctMDYtMzBqBwgBEgNMSFJqBwgBEgNMR1dqBwgBEgNTVE5qBwgBEgNMVE5qBwgBEgNMQ1lyBwgBEgNNRVhAAUgBcAGYAQM&tfu=EgIIAQ"
+    }
+   ]
   }
  ],
  "config": {
